@@ -1,0 +1,12 @@
+{
+  "name": "stock-app-kim",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd client_stock_app_backend && npm start",
+    "client": "cd client_stock_app_frontend && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
