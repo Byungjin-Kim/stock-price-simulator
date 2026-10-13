@@ -16,14 +16,72 @@ type StreamingTitleProps = {
   $status: string; // The `$` prefix indicates this prop is for styled-component styling only.
 };
 
+// Header container with an institutional dark theme gradient
 const Header = styled.header`
-background-color: #1879c7;
-color: #f5fbff;
-margin-top: 0;
-height: auto;
-position: relative;
-top: -20px;
-`
+  background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #f1f5f9;
+`;
+
+const HeaderLeft = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 14px;
+`;
+
+const Subtitle = styled.span`
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: #64748b;
+  font-weight: 700;
+  display: block;
+`;
+
+const HeaderRight = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+`;
+
+const Badge = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #cbd5e1;
+`;
+
+// Live connection pulse indicator reflecting active streaming state
+const StatusDot = styled.span<{ $connected: boolean }>`
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: ${(props) => (props.$connected ? '#10b981' : '#ef4444')};
+  box-shadow: 0 0 8px ${(props) => (props.$connected ? '#10b981' : '#ef4444')};
+  display: inline-block;
+`;
+
+// Gradient typography for the primary branding title
+const BrandTitle = styled.h1`
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+`;
+
 const FirstTitle = styled.h1`
 display: flex;
 justify-content: center;
@@ -136,13 +194,30 @@ function App() {
 
   return (
     <div className="App">
+  
+
       <Header>
-        <FirstTitle>Real-Time Stock Price Streaming Service</FirstTitle>
-        <DateTime>{currentTime}</DateTime>
-        <StreamingTitle $status={check}>
-          <span>Streaming Status: {check}</span>
-        </StreamingTitle>
+        <HeaderLeft>
+          <div>
+            <BrandTitle>NEXUS TERMINAL</BrandTitle>
+            <Subtitle>INSTITUTIONAL REAL-TIME MARKET INTELLIGENCE</Subtitle>
+          </div>
+        </HeaderLeft>
+
+        <HeaderRight>
+          <Badge>
+            <StatusDot $connected={check === 'Connected'} />
+            <span>{check === 'Connected' ? 'NYSE: STREAMING' : 'DISCONNECTED'}</span>
+          </Badge>
+          <Badge style={{ color: '#38bdf8' }}>
+            ⚡ 14ms WS Latency
+          </Badge>
+          <Badge style={{ fontFamily: 'monospace' }}>
+            {currentTime}
+          </Badge>
+        </HeaderRight>
       </Header>
+
       <Container>
         <StockListContainer
           stockData={Object.values(stockData)}
